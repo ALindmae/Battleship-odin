@@ -145,8 +145,6 @@ function handleShipPointerdown({ event, ship, callbacks }) {
 }
 
 function handleStartShipDrag({ event, ship, callbacks }) {
-  setPlacementState(PLACEMENT_STATE.shipDrag);
-
   if (ship.classList.contains("square")) {
     const type = ship.dataset.shipType;
     startShipDrag({
@@ -166,6 +164,8 @@ function handleStartShipDrag({ event, ship, callbacks }) {
 }
 
 function startShipDrag({ event, shipData, callbacks, onEnter, onEnd }) {
+  setPlacementState(PLACEMENT_STATE.shipDrag);
+
   const body = document.querySelector("body");
   const dragState = {
     pointerId: event.pointerId,
@@ -173,8 +173,7 @@ function startShipDrag({ event, shipData, callbacks, onEnter, onEnd }) {
 
   const ghostShip = createGhostShip(shipData);
   positionGhostShip(event, ghostShip);
-
-  body.appendChild(ghostShip);
+  body.append(ghostShip);
 
   ghostShip.setPointerCapture(dragState.pointerId);
 
