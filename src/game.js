@@ -125,6 +125,8 @@ function getHandoffPayload() {
 function getPlacedShipData(type) {
   const placement = players[gameState.turn].gameboard.getShipPlacement(type);
 
+  if (!placement) throw new Error(`no placement of the type: ${type} fonud`);
+
   return {
     type,
     length: placement.length,
