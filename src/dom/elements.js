@@ -28,9 +28,15 @@ function createSquareElement({ cell, coordinates, showShips }) {
   return square;
 }
 
-export function createGridElement({ board, showShips }) {
+export function createGridElement({ board, showShips, placements = [] }) {
   const gridElement = document.createElement("div");
   gridElement.classList.add(...GRID_CLASSES);
+
+  if (showShips) {
+    placements.forEach((placement) =>
+      gridElement.append(createShipOverlay(placement)),
+    );
+  }
 
   for (let row = 0; row < board.length; row++) {
     for (let column = 0; column < board[row].length; column++) {
@@ -60,4 +66,19 @@ export function createShipElement({ length, type, direction, placed }) {
   }
 
   return ship;
+}
+
+function createShipOverlay({ type, gridArea }) {
+  const { rowStart, colStart, rowSpan, colSpan } = gridArea;
+
+  const overlay = document.createElement("div");
+  overlay.classList.add("ship-overlay");
+  overlay.dataset.shipType = type;
+
+  Object.assign(overlay.style, {
+    gridRow: `${rowStart} / span ${rowSpan}`,
+    gridColumn: `${colStart} / span ${colSpan}`,
+  });
+
+  return overlay;
 }

@@ -4,7 +4,13 @@ const SLOT_CLASSES = {
   locked: "locked",
 };
 
-export function renderGameBoard({ board, boardSlot, showShips, isLocked }) {
+export function renderGameBoard({
+  board,
+  boardSlot,
+  showShips,
+  isLocked,
+  placements,
+}) {
   const slot = document.querySelector(
     `[data-board="${boardSlot}"] .gameboard__slot`,
   );
@@ -15,7 +21,7 @@ export function renderGameBoard({ board, boardSlot, showShips, isLocked }) {
     );
 
   slot.classList.toggle(SLOT_CLASSES.locked, isLocked);
-  slot.replaceChildren(createGridElement({ board, showShips }));
+  slot.replaceChildren(createGridElement({ board, showShips, placements }));
 }
 
 export function renderGameboardTitle(boardKey, text) {

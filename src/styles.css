@@ -421,6 +421,7 @@ input {
 }
 
 .gameboard__grid {
+    position:relative;
     width: 100%;
     height: 100%;
     background-color: var(--color-blue-700);
@@ -443,6 +444,19 @@ input {
 
 .square.ship.lifted {
     background-color: var(--color-blue-900);
+}
+
+.ship-overlay {
+    position: absolute;
+    z-index: 1;
+    border: 2px solid blue;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.ship-overlay.lifted {
+    visibility: hidden;
 }
 
 .hit::after {

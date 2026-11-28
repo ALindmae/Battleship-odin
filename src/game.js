@@ -134,6 +134,22 @@ function getPlacedShipData(type) {
   };
 }
 
+function getShipsOverlayData(placements) {
+  return placements.map(({ type, length, direction, startCoordinates }) => {
+    const [row, col] = startCoordinates;
+    const isHorizontal = direction === PLACEMENT_DIRECTIONS.horizontal;
+    return {
+      type,
+      gridArea: {
+        rowStart: row + 1,
+        colStart: col + 1,
+        rowSpan: isHorizontal ? 1 : length,
+        colSpan: isHorizontal ? length : 1,
+      },
+    };
+  });
+}
+
 function resetTrayDirections() {
   FLEET.forEach(
     (placement) => (trayDirections[placement.type] = SHIP_DIRECTION_DEFAULT),
@@ -149,11 +165,15 @@ function bothPlayersFleetsPlaced() {
 
 function renderBoards() {
   for (const [key, player] of Object.entries(players)) {
+    const showShips = getShowShips(key);
     renderGameBoard({
       board: player.gameboard.board,
       boardSlot: key,
-      showShips: getShowShips(key),
+      showShips: showShips,
       isLocked: key === gameState.turn || !!gameState.winner,
+      placements: showShips
+        ? getShipsOverlayData(player.gameboard.getPlacements())
+        : [],
     });
   }
 }
@@ -314,9 +334,13 @@ function startHandoff() {
 }
 
 function startPlacement() {
+  const player = players[gameState.turn];
   gameState.phase = GAME_PHASES.placement;
   showScreen(SCREENS.placement);
-  renderPlacementBoard(players[gameState.turn].gameboard.board);
+  renderPlacementBoard(
+    player.gameboard.board,
+    getShipsOverlayData(player.gameboard.getPlacements()),
+  );
   resetTrayDirections();
   renderFleet(getPlacementFleet());
   resetPlacementAnnouncement();
@@ -326,7 +350,10 @@ function handleRandomizePlacement() {
   const player = players[gameState.turn];
   player.gameboard.resetBoard();
   placeShipsRandomly(player);
-  renderPlacementBoard(player.gameboard.board);
+  renderPlacementBoard(
+    player.gameboard.board,
+    getShipsOverlayData(player.gameboard.getPlacements()),
+  );
   renderFleet(getPlacementFleet());
 }
 
@@ -360,7 +387,10 @@ function handleShipDrop({ startCoordinates, shipType, direction }) {
   });
 
   if (isPlaced) {
-    renderPlacementBoard(player.gameboard.board);
+    renderPlacementBoard(
+      player.gameboard.board,
+      getShipsOverlayData(player.gameboard.getPlacements()),
+    );
     renderFleet(getPlacementFleet());
     resetPlacementAnnouncement();
   } else {
