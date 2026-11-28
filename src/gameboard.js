@@ -64,17 +64,19 @@ export class Gameboard {
     return cells;
   }
 
-  getShipPlacement(type) {
-    const placement = this.#ships.find(
-      (placement) => placement.ship.type === type,
-    );
-    if (!placement) return null;
+  getPlacements() {
+    return this.#ships.map(({ ship, direction, startCoordinates }) => ({
+      type: ship.type,
+      length: ship.length,
+      direction,
+      startCoordinates: [...startCoordinates],
+    }));
+  }
 
-    return {
-      length: placement.ship.length,
-      direction: placement.direction,
-      startCoordinates: [...placement.startCoordinates],
-    };
+  getShipPlacement(type) {
+    return (
+      this.getPlacements().find((placement) => placement.type === type) ?? null
+    );
   }
 
   #isShipAlreadyPlaced(type) {
