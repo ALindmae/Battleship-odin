@@ -151,6 +151,9 @@ function handleActionButtonClick(button, callbacks) {
     case "confirmPlacement":
       callbacks.onConfirmPlacementClick();
       break;
+    case "rotate":
+      callbacks.onRotateShipClick(activeShipType);
+      break;
   }
 }
 

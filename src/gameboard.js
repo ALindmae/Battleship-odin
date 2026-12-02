@@ -79,7 +79,28 @@ export class Gameboard {
     );
   }
 
-  #isShipAlreadyPlaced(type) {
+  rotateShip(type) {
+    const placement = this.getShipPlacement(type);
+    if (!placement)
+      throw new Error(`No placement of ship of type ${type} found.`);
+
+    const { startCoordinates, direction } = placement;
+
+    const isHorizontal = direction === PLACEMENT_DIRECTIONS.horizontal;
+    let newDirection;
+
+    newDirection = isHorizontal
+      ? PLACEMENT_DIRECTIONS.vertical
+      : PLACEMENT_DIRECTIONS.horizontal;
+
+    return this.placeShip({
+      startCoordinates,
+      direction: newDirection,
+      shipType: type,
+    });
+  }
+
+  isShipPlaced(type) {
     return this.#ships.some((placement) => placement.ship?.type === type);
   }
 
@@ -112,7 +133,7 @@ export class Gameboard {
     });
 
     if (!this.#isValidShipPlacement(cells, shipType)) return false;
-    if (this.#isShipAlreadyPlaced(shipType))
+    if (this.isShipPlaced(shipType))
       this.#removeShip(
         shipType,
         this.#getShipCells(this.getShipPlacement(shipType)),

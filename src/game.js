@@ -398,6 +398,35 @@ function handleShipDrop({ startCoordinates, shipType, direction }) {
   }
 }
 
+function handleRotateShip(type) {
+  //To do: render announcement
+  if (!type) return;
+
+  const player = players[gameState.turn];
+  if (player.gameboard.isShipPlaced(type)) {
+    const result = player.gameboard.rotateShip(type);
+
+    //To do: render error in announcements
+    if (!result) return;
+
+    renderPlacementBoard(
+      player.gameboard.board,
+      getShipsOverlayData(player.gameboard.getPlacements()),
+    );
+  } else {
+    rotatePlacementShip(type, trayDirections[type]);
+    renderFleet(getPlacementFleet());
+  }
+}
+
+function rotatePlacementShip(type, currentDirection) {
+  const isHorizontal = currentDirection === PLACEMENT_DIRECTIONS.horizontal;
+
+  trayDirections[type] = isHorizontal
+    ? PLACEMENT_DIRECTIONS.vertical
+    : PLACEMENT_DIRECTIONS.horizontal;
+}
+
 showScreen(SCREENS.menu);
 openMenu();
 bindEvents({
@@ -408,4 +437,5 @@ bindEvents({
   onConfirmHandoffClick: handleConfirmHandoff,
   onShipDrop: handleShipDrop,
   getPlacedShipData,
+  onRotateShipClick: handleRotateShip,
 });
