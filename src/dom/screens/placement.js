@@ -22,6 +22,27 @@ const TIMED_STATES = [
 
 const PLACEMENT_ERROR_TIMEOUT_MS = 5000;
 let errorTimer = null;
+let activeShipType = null;
+
+function setActiveShip(type = null) {
+  if (activeShipType === null && type === null) return;
+
+  activeShipType = type;
+
+  renderActiveShip();
+}
+
+function renderActiveShip() {
+  document
+    .querySelectorAll(`[data-ship-type]:not(.square).active`)
+    .forEach((ship) => ship.classList.remove("active"));
+
+  document
+    .querySelectorAll(
+      `[data-ship-type="${activeShipType}"]:not(.square):not(.placed)`,
+    )
+    .forEach((ship) => ship.classList.add("active"));
+}
 
 function renderPlacementAnnouncement(text) {
   document.querySelector(".ship-placement__announcement").textContent = text;
@@ -95,6 +116,7 @@ export function renderFleet(fleet) {
     ships.push(createShipElement(item));
   }
   fleetElement.replaceChildren(...ships);
+  renderActiveShip();
 }
 
 export function renderPlacementBoard(board, placements) {
@@ -104,14 +126,26 @@ export function renderPlacementBoard(board, placements) {
   slot.replaceChildren(
     createGridElement({ board, showShips: true, placements }),
   );
+  renderActiveShip();
 }
 
 function handleClick(e, callbacks) {
   const actionButton = e.target.closest("[data-action]");
-  if (!actionButton) return;
+  const ship = e.target.closest(".ship:not(.placed)");
 
-  switch (actionButton.dataset.action) {
+  if (actionButton) handleActionButtonClick(actionButton, callbacks);
+  else if (ship) handleShipClick(ship);
+  else setActiveShip();
+}
+
+function handleShipClick(ship) {
+  setActiveShip(ship.dataset.shipType);
+}
+
+function handleActionButtonClick(button, callbacks) {
+  switch (button.dataset.action) {
     case "randomize":
+      setActiveShip(null);
       callbacks.onRandomizePlacementClick();
       break;
     case "confirmPlacement":
@@ -176,6 +210,7 @@ function startShipDrag({ event, shipData, callbacks, onEnter, onEnd }) {
   const ghostShip = createGhostShip(shipData);
   positionGhostShip(event, ghostShip);
   body.append(ghostShip);
+  setActiveShip(shipData.type);
 
   ghostShip.setPointerCapture(dragState.pointerId);
 

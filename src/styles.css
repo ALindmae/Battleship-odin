@@ -116,6 +116,7 @@ table {
     --color-blue-500: #1A6298;
     --color-grey-400: #A3ADB7;
     --color-red-600: #CC4141;
+    --color-turquoise-300: #0198b6;
 }
 
 /* STYLES */
@@ -442,6 +443,13 @@ input {
     background-color: var(--color-grey-400);
 }
 
+.ship.active {
+    outline: 1.5px solid var(--color-turquoise-300);
+    box-shadow: 0 0 1px var(--color-turquoise-300),
+    0 0 5px var(--color-turquoise-300),
+        inset 0 0 0 1px var(--color-turquoise-300);
+}
+
 .square.ship.lifted {
     background-color: var(--color-blue-900);
 }
@@ -449,10 +457,16 @@ input {
 .ship-overlay {
     position: absolute;
     z-index: 1;
-    border: 2px solid blue;
+    border: 2.5px solid rgb(202, 202, 202);
     width: 100%;
     height: 100%;
     pointer-events: none;
+}
+
+.ship-overlay.active {
+    border: 2.5px solid var(--color-turquoise-300);
+    box-shadow: 0 0 1px var(--color-turquoise-300),
+    0 0 5px var(--color-turquoise-300);
 }
 
 .ship-overlay.lifted {
