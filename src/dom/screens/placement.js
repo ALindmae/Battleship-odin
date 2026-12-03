@@ -5,6 +5,7 @@ const PLACEMENT_STATE = {
   shipDrag: "shipDrag",
   placementError: "placementError",
   incompleteFleet: "incompleteFleet",
+  ready: "ready",
 };
 
 const ANNOUNCEMENT_MESSAGES = {
@@ -13,6 +14,8 @@ const ANNOUNCEMENT_MESSAGES = {
   [PLACEMENT_STATE.shipDrag]: "Drop the ship onto a grid square to place it.",
   [PLACEMENT_STATE.placementError]: "Incorrect placement area, try again!",
   [PLACEMENT_STATE.incompleteFleet]: "Place all your ships before confirming.",
+  [PLACEMENT_STATE.ready]:
+    "All ships placed, click confirm to proceed or make adjustments!",
 };
 
 const TIMED_STATES = [
@@ -23,6 +26,7 @@ const TIMED_STATES = [
 const PLACEMENT_ERROR_TIMEOUT_MS = 5000;
 let errorTimer = null;
 let activeShipType = null;
+let isFleetPlaced = false;
 
 function setActiveShip(type = null) {
   if (activeShipType === null && type === null) return;
@@ -48,27 +52,38 @@ function renderPlacementAnnouncement(text) {
   document.querySelector(".ship-placement__announcement").textContent = text;
 }
 
+function setIsFleetPlaced(bool) {
+  isFleetPlaced = bool;
+}
+
 function setPlacementState(next) {
   clearTimeout(errorTimer);
   renderPlacementAnnouncement(ANNOUNCEMENT_MESSAGES[next]);
 
   if (TIMED_STATES.includes(next)) {
     errorTimer = setTimeout(
-      () => setPlacementState(PLACEMENT_STATE.idle),
+      () => setPlacementState(getPlacementIdleState()),
       PLACEMENT_ERROR_TIMEOUT_MS,
     );
   }
 }
 
-export function resetPlacementAnnouncement() {
-  setPlacementState(PLACEMENT_STATE.idle);
+function getPlacementIdleState() {
+  return isFleetPlaced ? PLACEMENT_STATE.ready : PLACEMENT_STATE.idle;
 }
 
-export function renderPlacementError() {
+export function resetPlacementAnnouncement(isFleetPlaced) {
+  setIsFleetPlaced(isFleetPlaced);
+  setPlacementState(getPlacementIdleState());
+}
+
+export function renderPlacementError(isFleetPlaced) {
+  setIsFleetPlaced(isFleetPlaced);
   setPlacementState(PLACEMENT_STATE.placementError);
 }
 
-export function renderIncompleteFleetError() {
+export function renderIncompleteFleetError(isFleetPlaced) {
+  setIsFleetPlaced(isFleetPlaced);
   setPlacementState(PLACEMENT_STATE.incompleteFleet);
 }
 
@@ -251,7 +266,7 @@ function startShipDrag({ event, shipData, callbacks, onEnter, onEnd }) {
     "pointercancel",
     () => {
       endShipDrag({ ghostShip, controller, onEnd });
-      setPlacementState(PLACEMENT_STATE.idle);
+      setPlacementState(getPlacementIdleState());
     },
     {
       signal: controller.signal,

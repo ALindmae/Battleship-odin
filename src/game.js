@@ -343,7 +343,7 @@ function startPlacement() {
   );
   resetTrayDirections();
   renderFleet(getPlacementFleet());
-  resetPlacementAnnouncement();
+  resetPlacementAnnouncement(player.gameboard.isFleetPlaced());
 }
 
 function handleRandomizePlacement() {
@@ -355,11 +355,14 @@ function handleRandomizePlacement() {
     getShipsOverlayData(player.gameboard.getPlacements()),
   );
   renderFleet(getPlacementFleet());
+  resetPlacementAnnouncement(player.gameboard.isFleetPlaced());
 }
 
 function handleConfirmPlacement() {
-  if (!players[gameState.turn].gameboard.isFleetPlaced())
-    renderIncompleteFleetError();
+  const player = players[gameState.turn];
+  const isFleetPlaced = player.gameboard.isFleetPlaced();
+
+  if (!isFleetPlaced) renderIncompleteFleetError(isFleetPlaced);
   else if (bothPlayersFleetsPlaced()) initBattle();
   else {
     gameState.turn = "player2";
@@ -374,27 +377,28 @@ function handleConfirmHandoff() {
 }
 
 function handleShipDrop({ startCoordinates, shipType, direction }) {
+  const player = players[gameState.turn];
+
   if (!startCoordinates) {
-    renderPlacementError();
+    renderPlacementError(player.gameboard.isFleetPlaced());
     return;
   }
 
-  const player = players[gameState.turn];
-  const isPlaced = player.gameboard.placeShip({
+  const isShipPlaced = player.gameboard.placeShip({
     startCoordinates,
     shipType: shipType,
     direction,
   });
 
-  if (isPlaced) {
+  if (isShipPlaced) {
     renderPlacementBoard(
       player.gameboard.board,
       getShipsOverlayData(player.gameboard.getPlacements()),
     );
     renderFleet(getPlacementFleet());
-    resetPlacementAnnouncement();
+    resetPlacementAnnouncement(isFleetPlaced);
   } else {
-    renderPlacementError();
+    renderPlacementError(isFleetPlaced);
   }
 }
 
