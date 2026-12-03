@@ -275,10 +275,19 @@ input {
 }
 
  .ghost {
+    display: grid;
     position: fixed;
     z-index: 1;
     pointer-events: none;
  }
+
+  .ghost[data-direction="horizontal"] {
+    grid-auto-flow: column;
+  }
+
+  .ghost[data-direction="vertical"] {
+      grid-auto-flow: row;
+  }
 
  .fleet__ships .ship.placed {
     visibility: hidden;
