@@ -6,6 +6,7 @@ const PLACEMENT_STATE = {
   placementError: "placementError",
   incompleteFleet: "incompleteFleet",
   noActiveShip: "noActiveShip",
+  rotationError: "rotationError",
   ready: "ready",
 };
 
@@ -17,6 +18,8 @@ const ANNOUNCEMENT_MESSAGES = {
   [PLACEMENT_STATE.incompleteFleet]: "Place all your ships before confirming.",
   [PLACEMENT_STATE.noActiveShip]:
     "No ship selected, select a ship to rotate it!",
+  [PLACEMENT_STATE.rotationError]:
+    "Rotation not possible from this position, make sure there's enough room around the ship!",
   [PLACEMENT_STATE.ready]:
     "All ships placed, click confirm to proceed or make adjustments!",
 };
@@ -26,6 +29,7 @@ const TIMED_STATES = [
   PLACEMENT_STATE.placementError,
   PLACEMENT_STATE.incompleteFleet,
   PLACEMENT_STATE.noActiveShip,
+  PLACEMENT_STATE.rotationError,
 ];
 
 const PLACEMENT_ERROR_TIMEOUT_MS = 5000;
@@ -90,6 +94,11 @@ export function renderPlacementError(isFleetPlaced) {
 export function renderIncompleteFleetError(isFleetPlaced) {
   setIsFleetPlaced(isFleetPlaced);
   setPlacementState(PLACEMENT_STATE.incompleteFleet);
+}
+
+export function renderRotationError(isFleetPlaced) {
+  setIsFleetPlaced(isFleetPlaced);
+  setPlacementState(PLACEMENT_STATE.rotationError);
 }
 
 export function renderNoActiveShipError(isFleetPlaced) {

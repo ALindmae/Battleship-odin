@@ -22,6 +22,7 @@ import {
   resetPlacementAnnouncement,
   renderPlacementError,
   renderIncompleteFleetError,
+  renderRotationError,
   renderNoActiveShipError,
 } from "./dom/index.js";
 

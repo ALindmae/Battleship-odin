@@ -13,5 +13,6 @@ export {
   resetPlacementAnnouncement,
   renderPlacementError,
   renderIncompleteFleetError,
+  renderRotationError,
   renderNoActiveShipError,
 } from "./screens/placement";
