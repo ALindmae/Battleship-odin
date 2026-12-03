@@ -390,6 +390,8 @@ function handleShipDrop({ startCoordinates, shipType, direction }) {
     direction,
   });
 
+  const isFleetPlaced = player.gameboard.isFleetPlaced();
+
   if (isShipPlaced) {
     renderPlacementBoard(
       player.gameboard.board,
@@ -403,15 +405,15 @@ function handleShipDrop({ startCoordinates, shipType, direction }) {
 }
 
 function handleRotateShip(type) {
-  //To do: render announcement
-  if (!type) return;
-
   const player = players[gameState.turn];
+  const isFleetPlaced = player.gameboard.isFleetPlaced();
+
+  if (!type) return renderNoActiveShipError(isFleetPlaced);
+
   if (player.gameboard.isShipPlaced(type)) {
     const result = player.gameboard.rotateShip(type);
 
-    //To do: render error in announcements
-    if (!result) return;
+    if (!result) return renderRotationError(isFleetPlaced);
 
     renderPlacementBoard(
       player.gameboard.board,
