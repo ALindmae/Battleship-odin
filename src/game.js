@@ -89,24 +89,15 @@ function getShowShips(playerKey) {
 
 function getPlacementFleet() {
   const placementFleet = [];
-  const placedShips = players[gameState.turn].gameboard.ships;
+  const board = players[gameState.turn].gameboard;
 
   for (const ship of FLEET) {
     const placementShip = {
       type: ship.type,
       length: ship.length,
       direction: trayDirections[ship.type],
-      placed: false,
+      placed: board.isShipPlaced(ship.type),
     };
-
-    const placedShip = placedShips.find(
-      (placement) => placement.ship.type === ship.type,
-    );
-
-    if (placedShip) {
-      placementShip.placed = true;
-    }
-
     placementFleet.push(placementShip);
   }
 
