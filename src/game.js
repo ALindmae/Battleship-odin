@@ -342,6 +342,7 @@ function handleRandomizePlacement() {
   const player = players[gameState.turn];
   player.gameboard.resetBoard();
   placeShipsRandomly(player);
+  resetTrayDirections();
   renderPlacementBoard(
     player.gameboard.board,
     getShipsOverlayData(player.gameboard.getPlacements()),
