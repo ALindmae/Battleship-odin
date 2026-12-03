@@ -19,6 +19,7 @@ const ANNOUNCEMENT_MESSAGES = {
 };
 
 const TIMED_STATES = [
+  PLACEMENT_STATE.shipDrag,
   PLACEMENT_STATE.placementError,
   PLACEMENT_STATE.incompleteFleet,
 ];
