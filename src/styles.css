@@ -303,6 +303,10 @@ input {
     grid-auto-flow: column;
 }
 
+.fleet__ships .ship[data-direction="vertical"] {
+    grid-auto-flow: row;
+}
+
 .ship div {
     width: 40px;
     height: 40px;
