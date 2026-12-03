@@ -105,7 +105,6 @@ function getPlacementFleet() {
 
     if (placedShip) {
       placementShip.placed = true;
-      placementShip.direction = placedShip.direction;
     }
 
     placementFleet.push(placementShip);
