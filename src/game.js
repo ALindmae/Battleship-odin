@@ -22,6 +22,7 @@ import {
   resetPlacementAnnouncement,
   renderPlacementError,
   renderIncompleteFleetError,
+  renderNoActiveShipError,
 } from "./dom/index.js";
 
 const players = {

@@ -5,6 +5,7 @@ const PLACEMENT_STATE = {
   shipDrag: "shipDrag",
   placementError: "placementError",
   incompleteFleet: "incompleteFleet",
+  noActiveShip: "noActiveShip",
   ready: "ready",
 };
 
@@ -14,6 +15,8 @@ const ANNOUNCEMENT_MESSAGES = {
   [PLACEMENT_STATE.shipDrag]: "Drop the ship onto a grid square to place it.",
   [PLACEMENT_STATE.placementError]: "Incorrect placement area, try again!",
   [PLACEMENT_STATE.incompleteFleet]: "Place all your ships before confirming.",
+  [PLACEMENT_STATE.noActiveShip]:
+    "No ship selected, select a ship to rotate it!",
   [PLACEMENT_STATE.ready]:
     "All ships placed, click confirm to proceed or make adjustments!",
 };
@@ -22,6 +25,7 @@ const TIMED_STATES = [
   PLACEMENT_STATE.shipDrag,
   PLACEMENT_STATE.placementError,
   PLACEMENT_STATE.incompleteFleet,
+  PLACEMENT_STATE.noActiveShip,
 ];
 
 const PLACEMENT_ERROR_TIMEOUT_MS = 5000;
@@ -86,6 +90,11 @@ export function renderPlacementError(isFleetPlaced) {
 export function renderIncompleteFleetError(isFleetPlaced) {
   setIsFleetPlaced(isFleetPlaced);
   setPlacementState(PLACEMENT_STATE.incompleteFleet);
+}
+
+export function renderNoActiveShipError(isFleetPlaced) {
+  setIsFleetPlaced(isFleetPlaced);
+  setPlacementState(PLACEMENT_STATE.noActiveShip);
 }
 
 function getPlacementShipData(ship) {
