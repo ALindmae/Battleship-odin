@@ -454,6 +454,10 @@ input {
     cursor: pointer;
 }
 
+[data-screen="placement"] .square {
+    cursor: default;
+}
+
 .ship {
     background-color: var(--color-grey-400);
 }
