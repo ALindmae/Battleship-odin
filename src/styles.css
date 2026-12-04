@@ -298,7 +298,6 @@ input {
     display: grid;
     height: min-content;
     width: min-content;
-    cursor: pointer;
 }
 
 .fleet__ships .ship[data-direction="horizontal"] {
