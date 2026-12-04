@@ -49,10 +49,8 @@ export function renderWinner(text) {
   gameControls.hidden = false;
 }
 
-function handleClick(e, callbacks) {
-  const square = e.target.closest(".square");
-  const board = e.target.closest("[data-board]");
-  if (!square || !board) return;
+function handleSquareClick(square, callbacks) {
+  const board = square.closest("[data-board]");
 
   const coordinates = [
     Number(square.dataset.row),
@@ -60,6 +58,12 @@ function handleClick(e, callbacks) {
   ];
 
   callbacks.onSquareClick(coordinates, board.dataset.board);
+}
+
+function handleClick(e, callbacks) {
+  const square = e.target.closest(".square");
+
+  if (square) handleSquareClick(square, callbacks);
 }
 
 export function bindBattleEvents(callbacks) {
