@@ -431,6 +431,22 @@ function rotatePlacementShip(type, currentDirection) {
     : PLACEMENT_DIRECTIONS.horizontal;
 }
 
+function resetBoards() {
+  for (const key of Object.keys(players)) {
+    players[key].gameboard.resetBoard();
+  }
+}
+
+function resetRound() {
+  resetBoards();
+  gameState.winner = null;
+}
+
+function restartGame() {
+  resetRound();
+  initPlacement();
+}
+
 showScreen(SCREENS.menu);
 openMenu();
 bindEvents({
@@ -442,4 +458,5 @@ bindEvents({
   onShipDrop: handleShipDrop,
   getPlacedShipData,
   onRotateShipClick: handleRotateShip,
+  onRestartGameClick: restartGame,
 });

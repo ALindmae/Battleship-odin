@@ -60,10 +60,19 @@ function handleSquareClick(square, callbacks) {
   callbacks.onSquareClick(coordinates, board.dataset.board);
 }
 
+function handleAnnouncementButtonClick(button, callbacks) {
+  const action = button.dataset.action;
+
+  if (action === "restart") callbacks.onRestartGameClick();
+}
+
 function handleClick(e, callbacks) {
   const square = e.target.closest(".square");
+  const announcementButton = e.target.closest(".game-controls button");
 
   if (square) handleSquareClick(square, callbacks);
+  if (announcementButton)
+    handleAnnouncementButtonClick(announcementButton, callbacks);
 }
 
 export function bindBattleEvents(callbacks) {
