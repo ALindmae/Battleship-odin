@@ -64,6 +64,7 @@ function handleAnnouncementButtonClick(button, callbacks) {
   const action = button.dataset.action;
 
   if (action === "restart") callbacks.onRestartGameClick();
+  else if (action === "new-game") callbacks.onNewGameClick();
 }
 
 function handleClick(e, callbacks) {

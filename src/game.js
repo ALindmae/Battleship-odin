@@ -75,6 +75,12 @@ const announcements = {
   },
 };
 
+function resetGameState() {
+  for (const key in gameState) {
+    gameState[key] = null;
+  }
+}
+
 function getRandomItem(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
@@ -447,6 +453,13 @@ function restartGame() {
   initPlacement();
 }
 
+function newGame() {
+  resetRound();
+  resetGameState();
+  showScreen(SCREENS.menu);
+  openMenu();
+}
+
 showScreen(SCREENS.menu);
 openMenu();
 bindEvents({
@@ -459,4 +472,5 @@ bindEvents({
   getPlacedShipData,
   onRotateShipClick: handleRotateShip,
   onRestartGameClick: restartGame,
+  onNewGameClick: newGame,
 });
