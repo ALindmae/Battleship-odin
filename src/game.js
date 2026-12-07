@@ -249,34 +249,39 @@ function playComputerTurn() {
   }, 1500);
 }
 
+function createPlayers({ mode, player1Name, player2Name }) {
+  players.player1 = new Player({
+    type: PLAYER_TYPES.human,
+    name: player1Name.trim(),
+  });
+
+  players.player2 =
+    mode === GAME_MODES.single
+      ? new Player({ type: PLAYER_TYPES.computer })
+      : new Player({
+          type: PLAYER_TYPES.human,
+          name: player2Name.trim(),
+        });
+}
+
+function initPlacement() {
+  gameState.turn = "player1";
+
+  if (gameState.mode === GAME_MODES.single) {
+    placeShipsRandomly(players.player2);
+    startPlacement();
+  } else {
+    startHandoff();
+  }
+}
+
 function initSetup(payload) {
   if (!Object.values(GAME_MODES).includes(payload.mode))
     throw new Error(`unknown game mode: ${payload.mode}`);
 
   gameState.mode = payload.mode;
-
-  players.player1 = new Player({
-    type: PLAYER_TYPES.human,
-    name: payload.player1Name.trim(),
-  });
-
-  gameState.turn = "player1";
-
-  switch (payload.mode) {
-    case GAME_MODES.single:
-      players.player2 = new Player({ type: PLAYER_TYPES.computer });
-      placeShipsRandomly(players.player2);
-      break;
-    case GAME_MODES.multi:
-      players.player2 = new Player({
-        type: PLAYER_TYPES.human,
-        name: payload.player2Name.trim(),
-      });
-      break;
-  }
-
-  if (payload.mode === GAME_MODES.single) startPlacement();
-  else startHandoff();
+  createPlayers(payload);
+  initPlacement();
 }
 
 function initBattle() {
