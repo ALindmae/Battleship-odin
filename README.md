@@ -60,6 +60,17 @@ npm test
 
 I used AI as a sounding board when choosing between design options, and to explain new concepts such as state machines and file organization. The code itself was written by me.
 
+## Known limitations
+
+- Designed for desktop screens with a mouse. Not completely built for all input modalities and the layout is only minimally responsive.
+- The UI is intentionally simple, since the focus was on building the game features.
+- The computer opponent attacks random squares that haven't been hit yet. It doesn't target squares next to a previous hit.
+
+## Possible improvements
+
+- Smarter computer attacks (try adjacent squares after a hit).
+- A more polished, responsive UI.
+
 ## Screenshots
 
 ![Menu view](./screenshots/menu.png)
